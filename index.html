@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abstract Polygamy Commandments</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            padding: 20px;
+            background-color: #4a90e2;
+            margin: 0;
+            font-size: 24px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #4a90e2;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .commandment {
+            cursor: pointer;
+            transition: background-color 0.3s;
+            padding: 12px;
+            border-radius: 5px;
+        }
+        
+        .commandment:hover {
+            background-color: #e6f2ff;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Abstract Polygamy Commandments</h1>
+        <table id="commandmentsTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Commandment</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td class="commandment">Use Clearbook for safeguarding crucial documents including academic records, employment papers, and other vital materials to prevent loss.</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td class="commandment">Women must understand that "the one" can evolve into multiple partnerships over time (e.g., at age 30: 10-year progression; at age 40: 3,650 partners instantaneously).</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td class="commandment">Faithful individuals are not irrational when ending relationships and welcoming new partners.</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td class="commandment">Leave laundry baskets in dormitories; collect all soiled garments during the second week, then return laundered items to the dorm.</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td class="commandment">Administer Levothyroxine daily, once per day without fail.</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td class="commandment">For mental health concerns related to polygamy, consult a guidance counselor immediately.</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td class="commandment">Saturday routine: Consume Levothyroxine at 8:00 AM, then pack soiled laundry for Wednesday delivery.</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td class="commandment">At 8:30 AM Saturdays, replace bedsheets, pillowcases, and blankets.</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td class="commandment">Complete all packing procedures by 9:00 AM on Saturdays.</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td class="commandment">Friday requirement: Bathe at night before bedtime to maintain hygiene.</td>
+                </tr>
+            </tbody>
+        </table>
+        <footer>
+            Click on any commandment to hear it spoken aloud
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const commandments = document.querySelectorAll('.commandment');
+            
+            commandments.forEach(commandment => {
+                commandment.addEventListener('click', function() {
+                    // Get the text content
+                    const text = this.textContent.trim();
+                    
+                    // Check browser support for speech synthesis
+                    if ('speechSynthesis' in window) {
+                        // Create utterance
+                        const utterance = new SpeechSynthesisUtterance(text);
+                        
+                        // Configure voice settings
+                        utterance.rate = 0.9;
+                        utterance.pitch = 1;
+                        utterance.volume = 1;
+                        
+                        // Speak the text
+                        speechSynthesis.speak(utterance);
+                    } else {
+                        alert('Sorry, your browser does not support text-to-speech.');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
